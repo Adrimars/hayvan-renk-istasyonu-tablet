@@ -114,6 +114,8 @@ button:focus-visible { outline: 4px solid var(--vurgu); outline-offset: 4px; }
   transition: opacity 0.35s ease, transform 0.9s ease;
 }
 .hayvan-img.gorunur { opacity: 1; }
+/* Emoji (SVG) görseller kenardan kenara çizildiği için fotoğraflarla aynı boyda dursun */
+.hayvan-img[src$=".svg"] { inset: 9%; width: 82%; height: 82%; }
 .sahne.dogru .hayvan-img { transform: scale(1.04); }
 
 .yedek-simge {

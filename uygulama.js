@@ -26,6 +26,8 @@
   // Tüm hayvan seslerinin algılanan yüksekliği eşitlenir: biri diğerinden
   // çok daha yüksek çıkıp çocuğu ürkütmesin.
   var HEDEF_SES_RMS = 0.16;
+  // Yanlış cevaptaki "dong" sesi, genel ses seviyesine göre %50 daha kısık çalar
+  var YANLIS_SES_ORANI = 0.5;
 
   var GORSEL_KLASORU = "gorseller/";
   var SES_KLASORU = "sesler/";
@@ -39,7 +41,9 @@
       buton_bg: "#7AC78E", buton_hover: "#69B87E", buton_aktif: "#52A368", cerceve_renk: "#4B9660",
       hayvanlar: [
         { ad: "Kurbağa", yedek_simge: "🐸", gorsel: "kurbaga.jpg", ses: "kurbaga.mp3", yedek_ses_turu: "kurbaga" },
-        { ad: "Kuş", yedek_simge: "🐦", gorsel: "yesil_kus.jpg", ses: "yesil_kus.wav", yedek_ses_turu: "kus" }
+        { ad: "Kuş", yedek_simge: "🐦", gorsel: "yesil_kus.jpg", ses: "yesil_kus.wav", yedek_ses_turu: "kus" },
+        // ses: null → ses dosyası yok, uygulama içinde yumuşak ses üretilir
+        { ad: "Kaplumbağa", yedek_simge: "🐢", gorsel: "kaplumbaga.svg", ses: null, yedek_ses_turu: "kaplumbaga" }
       ]
     },
     {
@@ -56,7 +60,8 @@
       buton_bg: "#F5D156", buton_hover: "#ECC33E", buton_aktif: "#D9AE26", cerceve_renk: "#C49B1B",
       hayvanlar: [
         { ad: "Ördek", yedek_simge: "🦆", gorsel: "ordek.jpg", ses: "ordek.wav", yedek_ses_turu: "ordek" },
-        { ad: "Arı", yedek_simge: "🐝", gorsel: "ari.jpg", ses: "ari.mp3", yedek_ses_turu: "ari" }
+        { ad: "Arı", yedek_simge: "🐝", gorsel: "ari.jpg", ses: "ari.mp3", yedek_ses_turu: "ari" },
+        { ad: "Civciv", yedek_simge: "🐥", gorsel: "civciv.svg", ses: null, yedek_ses_turu: "civciv" }
       ]
     },
     {
@@ -64,7 +69,8 @@
       buton_bg: "#FFFFFF", buton_hover: "#F1F4F1", buton_aktif: "#E2E8E2", cerceve_renk: "#9AA89C",
       hayvanlar: [
         { ad: "Köpek", yedek_simge: "🐶", gorsel: "kopek.jpg", ses: "kopek.wav", yedek_ses_turu: "kopek" },
-        { ad: "Koyun", yedek_simge: "🐑", gorsel: "koyun.jpg", ses: "koyun.mp3", yedek_ses_turu: "koyun" }
+        { ad: "Koyun", yedek_simge: "🐑", gorsel: "koyun.jpg", ses: "koyun.mp3", yedek_ses_turu: "koyun" },
+        { ad: "Tavuk", yedek_simge: "🐔", gorsel: "tavuk.svg", ses: null, yedek_ses_turu: "tavuk" }
       ]
     }
   ];
@@ -196,9 +202,14 @@
 
     // "Dong" uyarısı orijinaldeki gibi her zaman kodla üretilir
     Ses.tamponlar.uyari = yumusakSesUret("tatli_uyari");
-    Ses.eslemeKazanci.uyari = 1;
+    Ses.eslemeKazanci.uyari = YANLIS_SES_ORANI;
 
     var isler = soruHavuzu.map(function (soru) {
+      if (!soru.ses) { // ses dosyası olmayan hayvan: doğrudan yumuşak ses üret
+        Ses.tamponlar[soru.anahtar] = yumusakSesUret(soru.yedek_ses_turu);
+        Ses.eslemeKazanci[soru.anahtar] = 1;
+        return Promise.resolve();
+      }
       return fetch(SES_KLASORU + soru.ses)
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
         .then(sesCoz)
@@ -343,6 +354,32 @@
     else if (tur === "ari") { ton(225, 242, 0.42, 0.20, 8.5); }
     else if (tur === "kopek") { ton(225, 280, 0.13, 0.24); sessizlik(0.12); ton(220, 270, 0.14, 0.24); }
     else if (tur === "koyun") { ton(315, 300, 0.44, 0.24, 6.5); }
+    // --- Yeni hayvanlar: kulağı yormayan, orta tizlikte yumuşak sesler ---
+    else if (tur === "civciv") { // "cik cik cik"
+      ton(1500, 1750, 0.09, 0.15); sessizlik(0.09);
+      ton(1520, 1780, 0.09, 0.15); sessizlik(0.09);
+      ton(1480, 1720, 0.10, 0.15);
+    }
+    else if (tur === "tavuk") { // "gıt gıt gıdaak"
+      ton(430, 380, 0.08, 0.22); sessizlik(0.10);
+      ton(430, 380, 0.08, 0.22); sessizlik(0.12);
+      ton(470, 540, 0.12, 0.22); ton(540, 400, 0.22, 0.20);
+    }
+    else if (tur === "kaplumbaga") {
+      // Kaplumbağa ses çıkarmaz: hatadaki "dong"dan ayırt edilen, yükselen tatlı iki nota (Do5 → Sol5)
+      var notalar = [[523.25, 0], [783.99, 0.22]];
+      var toplam = Math.floor(sr * 0.95);
+      for (var p = 0; p < toplam; p++) s.push(0);
+      notalar.forEach(function (nota) {
+        var bas = Math.floor(sr * nota[1]);
+        for (var q = bas; q < toplam; q++) {
+          var tt = (q - bas) / sr;
+          var atk = Math.min(1, tt / 0.012);
+          s[q] += 0.30 * atk * Math.exp(-4.2 * tt) *
+                  (0.85 * Math.sin(2 * Math.PI * nota[0] * tt) + 0.15 * Math.sin(2 * Math.PI * nota[0] * 2 * tt));
+        }
+      });
+    }
     else if (tur === "tatli_uyari") {
       // Belirgin ama yumuşak ve sakin "dong" çanı tınısı (C4)
       var n = Math.floor(sr * 0.85), f0 = 261.63;
@@ -806,8 +843,22 @@
   // (bilgisayarda geliştirirken eski dosyalar önbellekte takılı kalmasın diye localhost'ta kapalı)
   var yerelGelistirme = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   if ("serviceWorker" in navigator && location.protocol !== "file:" && !yerelGelistirme) {
+    // Daha önce yüklenmiş bir sürüm varsa ve yenisi geldiyse: çocuk henüz ▶'ye
+    // basmadıysa sayfayı sessizce yenile, böylece güncelleme hemen görünür.
+    var oncedenYukluydu = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (oncedenYukluydu && !basladi) location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (kayit) {
+        try { kayit.update(); } catch (e) { /* yok say */ }
+      }).catch(function () {});
+    });
+    // Uygulama uzun süre açık kalıp tekrar öne gelince de güncelleme kontrol et
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && navigator.serviceWorker.getRegistration) {
+        navigator.serviceWorker.getRegistration().then(function (k) { if (k) k.update(); }).catch(function () {});
+      }
     });
   }
 
