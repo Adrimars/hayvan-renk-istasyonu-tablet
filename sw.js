@@ -1,6 +1,6 @@
 /* Çevrimdışı çalışma: ilk açılışta tüm dosyalar tablete kaydedilir.
    Dosyaları değiştirdiğinizde SURUM değerini artırın ki tabletler yenisini alsın. */
-var SURUM = "hri-v2";
+var SURUM = "hri-v3";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -35,7 +35,11 @@ var DOSYALAR = [
 ];
 
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(DOSYALAR); }));
+  // cache: "reload" → tarayıcının kısa süreli HTTP önbelleğini atla, her dosyayı
+  // sunucudan taze indir (yoksa yeni sürüm eski dosyalarla kaydedilebiliyor)
+  e.waitUntil(caches.open(SURUM).then(function (c) {
+    return c.addAll(DOSYALAR.map(function (u) { return new Request(u, { cache: "reload" }); }));
+  }));
   self.skipWaiting();
 });
 

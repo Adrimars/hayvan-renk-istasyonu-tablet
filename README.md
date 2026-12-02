@@ -93,7 +93,7 @@ onda yükselen iki notalı tatlı bir zil çalar.
 Link hiç değişmez. GitHub'a gönderilen her değişiklik yaklaşık 1 dakika içinde siteye yansır.
 Tablet, uygulamayı bir sonraki açışta yeni sürümü fark eder ve ▶'ye basılmadan önce kendiliğinden
 yenilenir. Bunun için değişiklik yaptıktan sonra `sw.js` içindeki `SURUM` değerini bir artırmak
-gerekir (ör. `hri-v2` → `hri-v3`).
+gerekir (ör. `hri-v3` → `hri-v4`).
 
 **Görsel veya ses değiştirmek için:** dosyayı aynı adla değiştirin ve `SURUM` değerini artırın.
 
