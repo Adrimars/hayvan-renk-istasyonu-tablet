@@ -1,6 +1,6 @@
 /* Çevrimdışı çalışma: ilk açılışta tüm dosyalar tablete kaydedilir.
    Dosyaları değiştirdiğinizde SURUM değerini artırın ki tabletler yenisini alsın. */
-var SURUM = "hri-v3";
+var SURUM = "hri-v4";
 var DOSYALAR = [
   "./",
   "index.html",
