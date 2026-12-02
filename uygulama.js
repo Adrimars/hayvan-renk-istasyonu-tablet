@@ -70,7 +70,7 @@
       hayvanlar: [
         { ad: "Köpek", yedek_simge: "🐶", gorsel: "kopek.jpg", ses: "kopek.wav", yedek_ses_turu: "kopek" },
         { ad: "Koyun", yedek_simge: "🐑", gorsel: "koyun.jpg", ses: "koyun.mp3", yedek_ses_turu: "koyun" },
-        { ad: "Tavuk", yedek_simge: "🐔", gorsel: "tavuk.svg", ses: null, yedek_ses_turu: "tavuk" }
+        { ad: "Kuğu", yedek_simge: "🦢", gorsel: "kugu.svg", ses: null, yedek_ses_turu: "kugu" }
       ]
     }
   ];
@@ -360,10 +360,9 @@
       ton(1520, 1780, 0.09, 0.15); sessizlik(0.09);
       ton(1480, 1720, 0.10, 0.15);
     }
-    else if (tur === "tavuk") { // "gıt gıt gıdaak"
-      ton(430, 380, 0.08, 0.22); sessizlik(0.10);
-      ton(430, 380, 0.08, 0.22); sessizlik(0.12);
-      ton(470, 540, 0.12, 0.22); ton(540, 400, 0.22, 0.20);
+    else if (tur === "kugu") { // yumuşak, kısa iki "hoo-hoo" (kuğu ötüşü)
+      ton(470, 430, 0.22, 0.22, 3.0); sessizlik(0.14);
+      ton(500, 440, 0.26, 0.21, 3.0);
     }
     else if (tur === "kaplumbaga") {
       // Kaplumbağa ses çıkarmaz: hatadaki "dong"dan ayırt edilen, yükselen tatlı iki nota (Do5 → Sol5)

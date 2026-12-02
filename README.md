@@ -8,7 +8,7 @@ Ekranda bir hayvan görünür; çocuk hayvanın rengindeki karta dokunur.
 | Yeşil | Kurbağa, Kuş, Kaplumbağa |
 | Kırmızı | Kedi, Horoz, Kuş |
 | Sarı | Ördek, Arı, Civciv |
-| Beyaz | Köpek, Koyun, Tavuk |
+| Beyaz | Köpek, Koyun, Kuğu |
 
 Bu sürüm, orijinal Python/Tkinter uygulamasının (`hayvan_renk_istasyonu_v5.py`)
 tarayıcıya taşınmış hâlidir. Böylece **iPad, Android tablet ve Windows tablette**
@@ -83,7 +83,7 @@ Harici klavyeyle: `1`–`4` kartlar, `M` sessiz, `−`/`+` ses, `Boşluk` sonrak
 | `gorseller/*.jpg` | Hayvan görselleri. Orijinaldeki `.png` adlı ama aslında JPEG/WebP olan dosyalar, eski iPad'lerde de açılması için gerçek JPEG'e çevrildi |
 | `sesler/*` | Hayvan sesleri. Uzantısı yanlış olan dosyalar düzeltildi (`.mpeg`/`horoz.wav` → `.mp3`), 8-bit WAV'lar 16-bit'e çevrildi |
 
-Kaplumbağa, Civciv ve Tavuk görselleri [Twemoji](https://github.com/jdecked/twemoji)'den
+Kaplumbağa, Civciv ve Kuğu görselleri [Twemoji](https://github.com/jdecked/twemoji)'den
 alınmıştır (© Twitter, Inc ve katkıda bulunanlar, [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
 Bu üç hayvanın sesleri uygulama içinde yumuşak sentezle üretilir. Kaplumbağa ses çıkarmadığı için
 onda yükselen iki notalı tatlı bir zil çalar.
@@ -93,7 +93,7 @@ onda yükselen iki notalı tatlı bir zil çalar.
 Link hiç değişmez. GitHub'a gönderilen her değişiklik yaklaşık 1 dakika içinde siteye yansır.
 Tablet, uygulamayı bir sonraki açışta yeni sürümü fark eder ve ▶'ye basılmadan önce kendiliğinden
 yenilenir. Bunun için değişiklik yaptıktan sonra `sw.js` içindeki `SURUM` değerini bir artırmak
-gerekir (ör. `hri-v4` → `hri-v5`).
+gerekir (ör. `hri-v5` → `hri-v6`).
 
 **Görsel veya ses değiştirmek için:** dosyayı aynı adla değiştirin ve `SURUM` değerini artırın.
 

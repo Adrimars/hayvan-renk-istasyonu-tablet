@@ -1,6 +1,6 @@
 /* Çevrimdışı çalışma: ilk açılışta tüm dosyalar tablete kaydedilir.
    Dosyaları değiştirdiğinizde SURUM değerini artırın ki tabletler yenisini alsın. */
-var SURUM = "hri-v4";
+var SURUM = "hri-v5";
 var DOSYALAR = [
   "./",
   "index.html",
@@ -22,7 +22,7 @@ var DOSYALAR = [
   "gorseller/koyun.jpg",
   "gorseller/civciv.svg",
   "gorseller/kaplumbaga.svg",
-  "gorseller/tavuk.svg",
+  "gorseller/kugu.svg",
   "sesler/kurbaga.mp3",
   "sesler/yesil_kus.wav",
   "sesler/kedi.mp3",
