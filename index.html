@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Hayvan Renk İstasyonu</title>
+  <meta name="description" content="Otizmli çocuklar için yazısız, sakin hayvan-renk eşleştirme etkinliği (tablet sürümü).">
+  <meta name="theme-color" content="#EEF3EE">
+  <meta name="color-scheme" content="light">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Renk İstasyonu">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="ikonlar/ikon-192.png">
+  <link rel="apple-touch-icon" href="ikonlar/apple-touch-icon.png">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <!-- ANA DÜZEN: yatayda solda görsel / sağda kartlar, dikeyde üstte görsel / altta kartlar -->
+  <main class="duzen" id="duzen" aria-hidden="true">
+    <section class="sahne" id="sahne">
+      <div class="gorsel-alan">
+        <img id="hayvanImg" class="hayvan-img" alt="" draggable="false">
+        <span id="yedekSimge" class="yedek-simge" hidden></span>
+        <svg id="carpi" class="carpi" viewBox="0 0 300 300" aria-hidden="true">
+          <line x1="44" y1="44" x2="256" y2="256" />
+          <line x1="256" y1="44" x2="44" y2="256" />
+        </svg>
+      </div>
+      <div class="bant" id="bant"></div>
+    </section>
+
+    <section class="kartlar" id="kartlar">
+      <!-- Kartlar JS ile oluşturulur; konumları hiçbir zaman değişmez -->
+    </section>
+  </main>
+
+  <!-- YETİŞKİN KONTROLÜ: köşede küçük, basılı tutunca açılır -->
+  <button class="yetiskin-dugme" id="yetiskinDugme" aria-label="Yetişkin ayarları (basılı tutun)">
+    <svg viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="halka-zemin" cx="24" cy="24" r="20" />
+      <circle class="halka-ilerleme" id="halkaIlerleme" cx="24" cy="24" r="20" />
+      <circle cx="16" cy="24" r="2.6" class="nokta" />
+      <circle cx="24" cy="24" r="2.6" class="nokta" />
+      <circle cx="32" cy="24" r="2.6" class="nokta" />
+    </svg>
+  </button>
+
+  <div class="panel-perde" id="panelPerde" hidden></div>
+  <div class="yetiskin-panel" id="yetiskinPanel" role="dialog" aria-label="Yetişkin ayarları" hidden>
+    <div class="panel-satir">
+      <button class="panel-btn" id="sesAzalt" aria-label="Sesi azalt">−</button>
+      <span class="ses-etiket" id="sesEtiket">%56</span>
+      <button class="panel-btn" id="sesArtir" aria-label="Sesi artır">+</button>
+      <button class="panel-btn" id="sessizBtn" aria-label="Sessiz">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon-ses">
+          <path d="M4 9h4l5-4v14l-5-4H4z" />
+          <path class="dalga" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5" />
+          <path class="dalga" d="M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" />
+          <path class="capraz" d="M16 9l6 6M22 9l-6 6" />
+        </svg>
+      </button>
+    </div>
+    <div class="panel-satir">
+      <button class="panel-btn genis" id="atlaBtn" aria-label="Sonraki hayvan">➔</button>
+      <button class="panel-btn" id="tamEkranBtn" aria-label="Tam ekran">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon-cizgi">
+          <path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" />
+        </svg>
+      </button>
+      <button class="panel-btn" id="panelKapat" aria-label="Kapat">✕</button>
+    </div>
+  </div>
+
+  <!-- BAŞLANGIÇ EKRANI: yazısız tek büyük "oynat" düğmesi (tarayıcılar sesi ilk dokunuşla açar) -->
+  <div class="baslangic" id="baslangic">
+    <button class="basla-btn" id="baslaBtn" aria-label="Başla">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M38 28 L74 50 L38 72 Z" />
+      </svg>
+    </button>
+  </div>
+
+  <script src="uygulama.js"></script>
+</body>
+</html>
